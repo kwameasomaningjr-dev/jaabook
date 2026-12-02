@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source "../";
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -7,25 +8,35 @@
 }
 
 @theme {
-  --color-brown: #382418;
-  --color-brown-light: #523828;
-  --color-brown-dark: #24170f;
-  --color-cream: #F2E8DA;
-  --color-cream-light: #FAF6F0;
-  --color-cream-dark: #E6D7C3;
-  --color-baby-blue: #BEC5FF;
-  --color-baby-blue-light: #E4E7FF;
-  --color-baby-blue-dark: #8B95EC;
+  --color-cream: #F6F2EA;
+  --color-cream-light: #FAF8F4;
+  --color-cream-dark: #ECE5D8;
+  --color-ink: #1A1917;
+  --color-muted: #5C574F;
+  --color-border: #DDD5C7;
+  --color-forest: #1D4634;
+  --color-forest-dark: #143325;
+  --color-gold: #D9B24C;
+  --color-gold-dark: #B8902E;
+  --color-gold-text: #8F6D22;
+
+  /* Legacy aliases kept for backwards compatibility */
+  --color-brown: #1A1917;
+  --color-brown-light: #5C574F;
+  --color-brown-dark: #141311;
+  --color-baby-blue: #D9B24C;
+  --color-baby-blue-dark: #1D4634;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
     background-color: var(--color-cream);
-    color: var(--color-brown-dark);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
@@ -38,7 +49,7 @@
   h5,
   h6 {
     font-family: var(--font-heading);
-    color: var(--color-brown);
+    color: var(--color-ink);
   }
 
   a {
@@ -70,14 +81,15 @@
   .btn-secondary,
   .btn-outline,
   .btn-whatsapp,
-  .btn-accent {
+  .btn-accent,
+  .btn-ink {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    border-radius: 0.625rem;
-    padding: 0.625rem 1.25rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.35rem;
     font-weight: 500;
     line-height: 1.25;
     cursor: pointer;
@@ -90,9 +102,10 @@
   .btn-secondary:focus-visible,
   .btn-outline:focus-visible,
   .btn-whatsapp:focus-visible,
-  .btn-accent:focus-visible {
+  .btn-accent:focus-visible,
+  .btn-ink:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-baby-blue-dark);
+    box-shadow: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-forest);
   }
 
   .btn:disabled,
@@ -100,97 +113,103 @@
   .btn-secondary:disabled,
   .btn-outline:disabled,
   .btn-whatsapp:disabled,
-  .btn-accent:disabled {
+  .btn-accent:disabled,
+  .btn-ink:disabled {
     opacity: 0.5;
     pointer-events: none;
   }
 
   .btn-primary {
-    background-color: var(--color-brown);
-    color: var(--color-cream);
+    background-color: var(--color-forest);
+    color: #FAF8F4;
   }
 
   .btn-primary:hover {
-    background-color: var(--color-brown-light);
-    color: var(--color-cream);
+    background-color: var(--color-forest-dark);
+    color: #FAF8F4;
+  }
+
+  .btn-ink {
+    background-color: var(--color-ink);
+    color: #FAF8F4;
+  }
+
+  .btn-ink:hover {
+    background-color: var(--color-forest);
+    color: #FAF8F4;
   }
 
   .btn-secondary {
     background-color: var(--color-cream-dark);
-    color: var(--color-brown);
+    color: var(--color-ink);
   }
 
   .btn-secondary:hover {
-    background-color: var(--color-brown);
-    color: var(--color-cream);
+    background-color: var(--color-ink);
+    color: #FAF8F4;
   }
 
   .btn-accent {
-    background-color: var(--color-baby-blue);
-    color: var(--color-brown-dark);
-    border: 1px solid var(--color-baby-blue-dark);
+    background-color: var(--color-gold);
+    color: var(--color-ink);
   }
 
   .btn-accent:hover {
-    background-color: var(--color-baby-blue-dark);
-    color: var(--color-brown-dark);
+    background-color: var(--color-gold-dark);
+    color: var(--color-ink);
   }
 
   .btn-outline {
-    border: 1.5px solid var(--color-brown);
-    color: var(--color-brown);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
     background-color: transparent;
   }
 
   .btn-outline:hover {
-    background-color: var(--color-brown);
-    color: var(--color-cream);
+    border-color: var(--color-ink);
+    background-color: var(--color-cream-dark);
+    color: var(--color-ink);
   }
 
   .btn-whatsapp {
-    background-color: #1f9d4c;
-    color: white;
+    background-color: #1D4634;
+    color: #FAF8F4;
   }
 
   .btn-whatsapp:hover {
-    background-color: #19833f;
-    color: white;
+    background-color: #143325;
+    color: #FAF8F4;
   }
 
   .card {
-    background-color: white;
+    background-color: #FFFFFF;
     border-radius: 0.875rem;
-    border: 1px solid var(--color-cream-dark);
-    box-shadow: 0 1px 3px 0 rgb(56 36 24 / 0.06);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 2px 0 rgb(26 25 23 / 0.04);
     overflow: hidden;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .card:hover {
-    border-color: var(--color-baby-blue-dark);
-    box-shadow: 0 12px 24px -6px rgb(56 36 24 / 0.1), 0 4px 10px -4px rgb(139 149 236 / 0.18);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .input {
     display: block;
     width: 100%;
     min-height: 44px;
-    border-radius: 0.625rem;
-    border: 1px solid var(--color-cream-dark);
-    background-color: white;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    background-color: #FFFFFF;
     padding: 0.625rem 1rem;
-    font-size: 1rem;
-    color: var(--color-brown-dark);
+    font-size: 0.95rem;
+    color: var(--color-ink);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .input::placeholder {
-    color: rgba(82, 56, 40, 0.55);
+    color: rgba(92, 87, 79, 0.65);
   }
 
   .input:focus {
-    border-color: var(--color-brown);
-    box-shadow: 0 0 0 3px rgba(190, 197, 255, 0.45);
+    border-color: var(--color-forest);
+    box-shadow: 0 0 0 3px rgba(29, 70, 52, 0.14);
     outline: none;
   }
 
@@ -198,7 +217,7 @@
     display: block;
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-brown);
+    color: var(--color-ink);
     margin-bottom: 0.375rem;
   }
 
@@ -207,34 +226,34 @@
     align-items: center;
     gap: 0.375rem;
     border-radius: 9999px;
-    padding: 0.25rem 0.625rem;
+    padding: 0.25rem 0.65rem;
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
   }
 
   .badge-physical {
-    background-color: var(--color-cream);
-    color: var(--color-brown);
-    border: 1px solid var(--color-cream-dark);
+    background-color: var(--color-cream-dark);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
   }
 
   .badge-digital {
-    background-color: var(--color-baby-blue);
-    color: var(--color-brown-dark);
-    border: 1px solid var(--color-baby-blue-dark);
+    background-color: #E7F0EB;
+    color: var(--color-forest);
+    border: 1px solid #C5DDD0;
   }
 
   .badge-both {
-    background-color: var(--color-brown);
-    color: var(--color-cream);
-    border: 1px solid var(--color-baby-blue);
+    background-color: var(--color-forest);
+    color: #FAF8F4;
+    border: 1px solid var(--color-forest);
   }
 
   .container-custom {
     width: 100%;
-    max-width: 80rem;
+    max-width: 78rem;
     margin-left: auto;
     margin-right: auto;
     padding-left: 1rem;
@@ -256,21 +275,14 @@
   }
 
   .section {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
   }
 
   @media (min-width: 640px) {
     .section {
-      padding-top: 4rem;
-      padding-bottom: 4rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .section {
-      padding-top: 4.5rem;
-      padding-bottom: 4.5rem;
+      padding-top: 3.5rem;
+      padding-bottom: 3.5rem;
     }
   }
 }

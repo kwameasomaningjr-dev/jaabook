@@ -1,7 +1,19 @@
 import books from "@/data/books.json";
+import { siteConfig } from "@/config/site";
 import type { Book } from "@/types/book";
 
 export type { Book };
+
+export function getBookPrice(
+  book: Pick<Book, "format">,
+  selectedFormat?: "physical" | "digital"
+): number {
+  const effectiveFormat =
+    book.format === "both" ? selectedFormat || "physical" : book.format;
+  return effectiveFormat === "digital"
+    ? siteConfig.pricing.digital
+    : siteConfig.pricing.physical;
+}
 
 export function getAllBooks(): Book[] {
   return books.books as Book[];

@@ -1,4 +1,5 @@
-import { getBookBySlug } from "@/lib/books";
+import { getBookBySlug, getBookPrice } from "@/lib/books";
+import { siteConfig } from "@/config/site";
 import type { Book, CartItem } from "@/types/book";
 
 const CART_STORAGE_KEY = "jaabook-cart";
@@ -198,8 +199,15 @@ export function clearCartStorage(): void {
   }
 }
 
+export function getCartItemUnitPrice(item: CartItem): number {
+  return getBookPrice(item.book, item.selectedFormat);
+}
+
 export function getCartTotal(cart: CartItem[]): number {
-  return cart.reduce((total, item) => total + item.book.price * item.quantity, 0);
+  return cart.reduce(
+    (total, item) => total + getCartItemUnitPrice(item) * item.quantity,
+    0
+  );
 }
 
 export function hasPhysicalBooks(cart: CartItem[]): boolean {
@@ -209,4 +217,18 @@ export function hasPhysicalBooks(cart: CartItem[]): boolean {
       (item.book.format === "both" &&
         (item.selectedFormat === "physical" || !item.selectedFormat))
   );
+}
+
+export function getPhysicalBookCount(cart: CartItem[]): number {
+  return cart.reduce((count, item) => {
+    const isPhysical =
+      item.book.format === "physical" ||
+      (item.book.format === "both" &&
+        (item.selectedFormat === "physical" || !item.selectedFormat));
+    return isPhysical ? count + item.quantity : count;
+  }, 0);
+}
+
+export function hasExclusiveBulkDelivery(cart: CartItem[]): boolean {
+  return getPhysicalBookCount(cart) >= siteConfig.pricing.bulkDeliveryMinCopies;
 }

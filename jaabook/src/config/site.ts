@@ -6,4 +6,9 @@ export const siteConfig = {
   alternateEmail: "Jmcinitiative@gmail.com",
   deliveryAreas: "Greater Accra Region, Ghana",
   currency: "GH₵",
-};
+  pricing: {
+    digital: 100,
+    physical: 150,
+    bulkDeliveryMinCopies: 11,
+  },
+} as const;

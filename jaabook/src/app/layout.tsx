@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#382418",
+  themeColor: "#1D4634",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -89,7 +89,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className="min-h-full flex flex-col bg-cream text-brown-dark font-sans antialiased">
+      <body className="min-h-full flex flex-col bg-cream text-ink font-sans antialiased">
         <CartProvider>{children}</CartProvider>
       </body>
     </html>

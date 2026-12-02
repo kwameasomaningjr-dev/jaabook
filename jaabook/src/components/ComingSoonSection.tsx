@@ -10,47 +10,48 @@ interface ComingSoonSectionProps {
   compact?: boolean;
 }
 
-export function ComingSoonCard({ book }: { book: Book }) {
+export function ComingSoonCard({
+  book,
+  index = 0,
+}: {
+  book: Book;
+  index?: number;
+}) {
   const notifyMessage = encodeURIComponent(
     `Hello ${siteConfig.name}, please notify me when "${book.title}" is available.`
   );
 
   return (
-    <article className="card flex flex-col h-full bg-white">
-      <div className="relative h-48 sm:h-52 overflow-hidden border-b border-cream-dark">
+    <article className="group flex flex-col h-full min-w-0">
+      <div className="relative h-48 sm:h-60 rounded-md overflow-hidden shadow-sm group-hover:shadow-lg group-hover:-translate-y-1 transition-all duration-200">
         <BookCoverPlaceholder
           title={book.title}
           author={book.author}
           category={book.category}
-          badgeText="Coming Soon"
+          variantIndex={index}
         />
       </div>
 
-      <div className="p-4 flex flex-col flex-1">
-        <div className="mb-3">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-brown-light/80 mb-1">
-            Children&apos;s &amp; Education
-          </span>
-          <h3 className="font-heading font-bold text-base sm:text-lg text-brown mb-1 leading-snug">
-            {book.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-brown-light line-clamp-2 leading-relaxed">
-            {book.description}
-          </p>
-        </div>
+      <div className="pt-3 flex flex-col flex-1 min-w-0">
+        <h3 className="font-sans font-semibold text-sm sm:text-[15px] text-ink line-clamp-1">
+          {book.title}
+        </h3>
+        <p className="text-xs text-muted mt-0.5 mb-2.5 line-clamp-1">
+          {book.author} &middot; Children&apos;s Series
+        </p>
 
-        <div className="mt-auto pt-3 border-t border-cream-dark">
+        <div className="mt-auto flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span className="text-xs font-semibold text-forest uppercase tracking-wide">
+            Coming soon
+          </span>
           <a
             href={`https://wa.me/${siteConfig.whatsappNumber}?text=${notifyMessage}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-accent w-full text-xs sm:text-sm font-semibold"
+            className="w-full sm:w-auto min-h-[38px] inline-flex items-center justify-center px-3.5 py-1.5 rounded-full border border-border bg-white text-xs font-medium text-ink hover:border-ink hover:bg-cream-dark transition-colors"
             aria-label={`Get notified on WhatsApp when ${book.title} releases`}
           >
-            <svg className="w-4 h-4 shrink-0" width={16} height={16} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-            </svg>
-            Notify Me on WhatsApp
+            Notify me
           </a>
         </div>
       </div>
@@ -66,28 +67,27 @@ export function ComingSoonSection({ books, compact = false }: ComingSoonSectionP
   return (
     <section
       id="coming-soon"
-      className={compact ? "mt-14 pt-10 border-t border-cream-dark" : "section bg-cream/70 border-t border-cream-dark"}
+      className={compact ? "mt-14 pt-10 border-t border-border" : "section"}
       aria-labelledby="coming-soon-heading"
     >
       <div className={compact ? "" : "container-custom"}>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-baby-blue-light border border-baby-blue-dark/50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brown mb-2">
-              <span className="w-2 h-2 rounded-full bg-baby-blue-dark" aria-hidden="true" />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-1">
               Coming Soon
-            </span>
-            <h2 id="coming-soon-heading" className="font-heading text-2xl sm:text-3xl font-bold text-brown mb-1">
-              Children&apos;s &amp; Education Books
-            </h2>
-            <p className="text-brown-light text-sm sm:text-base">
-              Upcoming titles currently in preparation — tap below to be notified on WhatsApp when they launch.
             </p>
+            <h2 id="coming-soon-heading" className="font-heading text-2xl sm:text-3xl font-bold text-ink">
+              Children&apos;s &amp; Education Series
+            </h2>
           </div>
+          <span className="text-xs text-muted hidden sm:inline">
+            Tap &ldquo;Notify me&rdquo; for release updates
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {comingSoonBooks.map((book) => (
-            <ComingSoonCard key={book.id} book={book} />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+          {comingSoonBooks.map((book, index) => (
+            <ComingSoonCard key={book.id} book={book} index={index} />
           ))}
         </div>
       </div>

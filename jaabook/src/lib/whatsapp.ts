@@ -1,4 +1,9 @@
 import { siteConfig } from "@/config/site";
+import {
+  getCartItemUnitPrice,
+  getCartTotal,
+  hasExclusiveBulkDelivery,
+} from "@/lib/cart";
 import type { CartItem, OrderFormData } from "@/types/book";
 
 export function buildWhatsAppMessage(
@@ -11,23 +16,26 @@ export function buildWhatsAppMessage(
   lines.push("");
 
   cart.forEach((item) => {
-    const formatLabel = item.selectedFormat
-      ? `(${item.selectedFormat})`
-      : item.book.format === "both"
-        ? "(Both)"
-        : `(${item.book.format})`;
-    const lineTotal = item.book.price * item.quantity;
+    const effectiveFormat =
+      item.book.format === "both"
+        ? item.selectedFormat || "physical"
+        : item.book.format;
+    const formatLabel =
+      effectiveFormat === "digital" ? "PDF Copy" : "Printed Copy";
+    const lineTotal = getCartItemUnitPrice(item) * item.quantity;
     lines.push(
-      `${item.quantity} x ${item.book.title} ${formatLabel} - ${siteConfig.currency}${lineTotal}`
+      `${item.quantity} x ${item.book.title} (${formatLabel}) - ${siteConfig.currency}${lineTotal}`
     );
   });
 
   lines.push("");
-  const total = cart.reduce(
-    (sum, item) => sum + item.book.price * item.quantity,
-    0
-  );
+  const total = getCartTotal(cart);
   lines.push(`Total: ${siteConfig.currency}${total}`);
+
+  if (hasExclusiveBulkDelivery(cart)) {
+    lines.push("Delivery Package: Exclusive delivery applied (above 10 printed copies)");
+  }
+
   lines.push("");
   lines.push(`Name: ${formData.name}`);
   lines.push(`Phone: ${formData.phone}`);
