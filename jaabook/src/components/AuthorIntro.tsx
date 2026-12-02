@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { siteConfig } from "@/config/site";
 
 export function AuthorIntro() {
   return (
     <section className="py-10 sm:py-12 border-t border-border bg-cream-light" aria-labelledby="author-heading">
-      <div className="container-custom">
+      <ScrollReveal className="container-custom">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-2">
             About the Author
@@ -21,17 +23,19 @@ export function AuthorIntro() {
             <Link href="/about" className="btn-outline text-sm px-5 py-2.5">
               Read author story
             </Link>
-            <a
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20${siteConfig.name}%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20author.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-sm px-5 py-2.5"
-            >
-              Contact author
-            </a>
+            <MagneticButton>
+              <a
+                href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20${siteConfig.name}%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20author.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary text-sm px-5 py-2.5"
+              >
+                Contact author
+              </a>
+            </MagneticButton>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

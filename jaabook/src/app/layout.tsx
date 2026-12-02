@@ -3,6 +3,8 @@ import { Inter } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import "@/app/globals.css";
 import { CartProvider } from "@/components/CartContext";
+import { CustomCursor } from "@/components/motion/CustomCursor";
+import { BackToTop } from "@/components/motion/BackToTop";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
@@ -90,7 +92,11 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-full flex flex-col bg-cream text-ink font-sans antialiased">
-        <CartProvider>{children}</CartProvider>
+        <CartProvider>
+          {children}
+          <CustomCursor />
+          <BackToTop />
+        </CartProvider>
       </body>
     </html>
   );

@@ -9,6 +9,10 @@ import { useCart } from "@/components/CartContext";
 import { getAvailableBooks, getBookPrice } from "@/lib/books";
 import { BookCard } from "@/components/BookCard";
 import { BookCoverPlaceholder } from "@/components/BookCoverPlaceholder";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
+import { TiltCard } from "@/components/motion/TiltCard";
 
 interface BookDetailProps {
   book: Book;
@@ -65,30 +69,36 @@ export function BookDetail({ book }: BookDetailProps) {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <div className="max-w-xs sm:max-w-sm mx-auto">
-              <div className="relative h-[380px] sm:h-[430px] rounded-md overflow-hidden bg-white shadow-xl">
-                {book.coverImage ? (
-                  <Image
-                    src={book.coverImage}
-                    alt={`Cover of ${book.title} by ${book.author}`}
-                    fill
-                    className="object-contain p-2"
-                    priority
-                    sizes="(max-width: 1024px) 360px, 384px"
-                  />
-                ) : (
-                  <BookCoverPlaceholder
-                    title={book.title}
-                    author={book.author}
-                    category={book.category}
-                  />
-                )}
-              </div>
+              <TiltCard maxTilt={4} scale={1.01}>
+                <div className="relative h-[380px] sm:h-[430px] rounded-xl overflow-hidden bg-white border border-border/75 shadow-xl">
+                  {book.coverImage ? (
+                    <Image
+                      src={book.coverImage}
+                      alt={`Cover of ${book.title} by ${book.author}`}
+                      fill
+                      className="object-contain p-2"
+                      priority
+                      sizes="(max-width: 1024px) 360px, 384px"
+                    />
+                  ) : (
+                    <BookCoverPlaceholder
+                      title={book.title}
+                      author={book.author}
+                      category={book.category}
+                    />
+                  )}
+                </div>
+              </TiltCard>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-2">
-              {book.category === "business" ? "Business & Leadership" : "Gospel & Faith"}
+              {book.category === "business"
+                ? "Business & Leadership"
+                : book.category === "gospel"
+                  ? "Gospel & Faith"
+                  : "Children's & Education"}
             </p>
             <h1 id="book-title" className="font-heading text-3xl sm:text-4xl font-bold text-ink mb-2">
               {book.title}
@@ -179,14 +189,16 @@ export function BookDetail({ book }: BookDetailProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="btn-primary flex-1 py-3.5 text-sm sm:text-base"
-                aria-label={`Add ${book.title} to cart for ${siteConfig.currency}${activePrice}`}
-              >
-                {isAdded ? "Added to cart ✓" : `Add to cart — ${siteConfig.currency}${activePrice}`}
-              </button>
+              <MagneticButton className="flex-1">
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  className="btn-primary w-full py-3.5 text-sm sm:text-base"
+                  aria-label={`Add ${book.title} to cart for ${siteConfig.currency}${activePrice}`}
+                >
+                  {isAdded ? "Added to cart ✓" : `Add to cart — ${siteConfig.currency}${activePrice}`}
+                </button>
+              </MagneticButton>
 
               {isAdded ? (
                 <Link href="/cart" className="btn-accent flex-1 py-3.5 text-sm sm:text-base">
@@ -212,19 +224,21 @@ export function BookDetail({ book }: BookDetailProps) {
 
         {relatedBooks.length > 0 && (
           <section className="mt-16 pt-12 border-t border-border" aria-labelledby="related-heading">
-            <div className="flex items-end justify-between mb-6">
-              <h2 id="related-heading" className="font-heading text-2xl font-bold text-ink">
-                More by {book.author}
-              </h2>
-              <Link href="/books" className="text-xs sm:text-sm font-medium text-ink underline underline-offset-4 hover:text-forest">
-                View all
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
-              {relatedBooks.map((related, idx) => (
-                <BookCard key={related.slug} book={related} variantIndex={idx} />
-              ))}
-            </div>
+            <ScrollReveal>
+              <div className="flex items-end justify-between mb-6">
+                <h2 id="related-heading" className="font-heading text-2xl font-bold text-ink">
+                  More by {book.author}
+                </h2>
+                <Link href="/books" className="link-underline text-xs sm:text-sm font-medium text-ink hover:text-forest">
+                  View all
+                </Link>
+              </div>
+              <SpotlightGrid className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-7">
+                {relatedBooks.map((related, idx) => (
+                  <BookCard key={related.slug} book={related} variantIndex={idx} />
+                ))}
+              </SpotlightGrid>
+            </ScrollReveal>
           </section>
         )}
       </div>

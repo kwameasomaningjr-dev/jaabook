@@ -1,20 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { useCart } from "@/components/CartContext";
 import { BookCoverPlaceholder } from "@/components/BookCoverPlaceholder";
+import { PaymentSelector } from "@/components/PaymentSelector";
+import { OrderInvoice } from "@/components/OrderInvoice";
+import { useCart } from "@/components/CartContext";
 import {
   getCartItemUnitPrice,
   getPhysicalBookCount,
   hasExclusiveBulkDelivery,
   hasPhysicalBooks,
 } from "@/lib/cart";
-import { buildWhatsAppMessage, openWhatsApp } from "@/lib/whatsapp";
+import {
+  buildWhatsAppMessage,
+  generateOrderReference,
+  openWhatsApp,
+} from "@/lib/whatsapp";
 import { siteConfig } from "@/config/site";
+import type { OrderFormData, PaymentMethod } from "@/types/book";
 
 export default function CartPage() {
   const {
@@ -30,7 +37,12 @@ export default function CartPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [deliveryLocation, setDeliveryLocation] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("momo");
+  const [paymentReference, setPaymentReference] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
+  const [invoiceData, setInvoiceData] = useState<
+    (OrderFormData & { referenceId: string; issuedAt: string }) | null
+  >(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const deliveryLocationRequired = hasPhysicalBooks(cart);
@@ -41,7 +53,13 @@ export default function CartPage() {
     siteConfig.pricing.bulkDeliveryMinCopies - physicalCount
   );
 
-  function handleSubmitWhatsApp(e: React.FormEvent) {
+  useEffect(() => {
+    if (!deliveryLocationRequired && paymentMethod === "cod") {
+      setPaymentMethod("momo");
+    }
+  }, [deliveryLocationRequired, paymentMethod]);
+
+  function handleGenerateInvoice(e: React.FormEvent) {
     e.preventDefault();
     if (cart.length === 0) return;
 
@@ -61,13 +79,26 @@ export default function CartPage() {
     }
 
     setFormError(null);
+    const issuedAt = new Date().toLocaleString("en-GH", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
 
-    const orderMessage = buildWhatsAppMessage(cart, {
+    setInvoiceData({
       name: name.trim(),
       phone: phone.trim(),
       deliveryLocation: deliveryLocationRequired ? deliveryLocation.trim() : "",
+      paymentMethod,
+      paymentReference: paymentReference.trim(),
+      referenceId: generateOrderReference(),
+      issuedAt,
     });
+  }
 
+  function handleSendWhatsApp() {
+    if (!invoiceData || cart.length === 0) return;
+
+    const orderMessage = buildWhatsAppMessage(cart, invoiceData);
     openWhatsApp(orderMessage);
     setFormSubmitted(true);
 
@@ -82,31 +113,36 @@ export default function CartPage() {
       <main id="main-content" className="flex-1" role="main">
         <section className="section bg-cream" aria-labelledby="cart-heading">
           <div className="container-custom">
-            <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
+            <div className="no-print mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-border pb-5">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-1">
                   Checkout
                 </p>
                 <h1 id="cart-heading" className="font-heading text-3xl font-bold text-ink mb-1">
-                  Shopping Cart
+                  {invoiceData ? "Order Invoice" : "Shopping Cart"}
                 </h1>
                 <p className="text-muted text-sm tabular-nums" aria-live="polite">
                   {itemCount} {itemCount === 1 ? "item" : "items"} in your cart
                 </p>
               </div>
-              <Link href="/books" className="text-sm font-medium text-ink underline underline-offset-4 hover:text-forest">
-                ← Continue shopping
-              </Link>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/request" className="text-sm font-medium text-ink underline underline-offset-4 hover:text-forest">
+                  Order by title
+                </Link>
+                <Link href="/books" className="text-sm font-medium text-ink underline underline-offset-4 hover:text-forest">
+                  ← Continue shopping
+                </Link>
+              </div>
             </div>
 
             {formSubmitted ? (
               <div className="max-w-xl mx-auto p-8 text-center bg-forest text-cream rounded-2xl shadow-md">
                 <h2 className="font-heading text-2xl font-bold text-cream mb-3">
-                  Order Ready on WhatsApp
+                  Order Sent to WhatsApp
                 </h2>
                 <p className="text-cream/85 mb-6 text-sm sm:text-base leading-relaxed">
-                  WhatsApp has been opened with your pre-filled order details. Once you and the author
-                  confirm payment on WhatsApp, your printed books will be delivered or your PDF sent to you.
+                  WhatsApp has been opened with your invoice reference ({invoiceData?.referenceId}) and order summary.
+                  Only the Author ({siteConfig.authorDisplay}) approves payment before sending PDFs or dispatching printed books.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <Link href="/books" className="btn-accent px-6 py-3 text-sm">
@@ -123,12 +159,25 @@ export default function CartPage() {
                   Your cart is empty
                 </h2>
                 <p className="text-muted text-sm mb-6">
-                  PDF copies are {siteConfig.currency}{siteConfig.pricing.digital} (sent on WhatsApp after payment) and printed copies are {siteConfig.currency}{siteConfig.pricing.physical}.
+                  PDF copies are {siteConfig.currency}{siteConfig.pricing.digital} and printed copies are {siteConfig.currency}{siteConfig.pricing.physical}. You can also order any book directly by title.
                 </p>
-                <Link href="/books" className="btn-primary text-sm px-6 py-3">
-                  Browse books
-                </Link>
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Link href="/books" className="btn-primary text-sm px-6 py-3">
+                    Browse books
+                  </Link>
+                  <Link href="/request" className="btn-outline text-sm px-6 py-3">
+                    Order by title
+                  </Link>
+                </div>
               </div>
+            ) : invoiceData ? (
+              <OrderInvoice
+                items={cart}
+                orderData={invoiceData}
+                onPrint={() => window.print()}
+                onSendWhatsApp={handleSendWhatsApp}
+                onEdit={() => setInvoiceData(null)}
+              />
             ) : (
               <div className="grid lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-7 space-y-4">
@@ -263,14 +312,14 @@ export default function CartPage() {
 
                 <div className="lg:col-span-5">
                   <form
-                    onSubmit={handleSubmitWhatsApp}
+                    onSubmit={handleGenerateInvoice}
                     className="bg-white border border-border rounded-2xl p-6 sticky top-28"
                   >
                     <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-border">
                       <h2 className="font-heading text-xl font-bold text-ink">
                         Order Summary
                       </h2>
-                      <span className="badge badge-digital">WhatsApp</span>
+                      <span className="badge badge-digital">Auto Invoice</span>
                     </div>
 
                     {exclusiveBulkDelivery ? (
@@ -283,7 +332,7 @@ export default function CartPage() {
                       </div>
                     ) : (
                       <div className="mb-5 p-3.5 rounded-xl bg-cream-light border border-border text-xs text-muted leading-relaxed">
-                        PDF order ({siteConfig.currency}{siteConfig.pricing.digital} each) — sent directly on WhatsApp once payment is validated.
+                        PDF order ({siteConfig.currency}{siteConfig.pricing.digital} each) — sent via WhatsApp once the Author validates payment.
                       </div>
                     )}
 
@@ -349,6 +398,17 @@ export default function CartPage() {
                           </p>
                         </div>
                       )}
+
+                      <PaymentSelector
+                        paymentMethod={paymentMethod}
+                        onChangeMethod={(m) => {
+                          setPaymentMethod(m);
+                          setFormError(null);
+                        }}
+                        paymentReference={paymentReference}
+                        onChangeReference={setPaymentReference}
+                        allowCashOnDelivery={deliveryLocationRequired}
+                      />
                     </div>
 
                     {formError && (
@@ -380,8 +440,11 @@ export default function CartPage() {
                       type="submit"
                       className="w-full btn-primary py-3.5 text-sm sm:text-base font-semibold"
                     >
-                      Send order on WhatsApp
+                      Generate Payment Invoice
                     </button>
+                    <p className="text-[11px] text-center text-muted mt-2.5">
+                      Generates your printable invoice before opening WhatsApp for Author confirmation.
+                    </p>
                   </form>
                 </div>
               </div>

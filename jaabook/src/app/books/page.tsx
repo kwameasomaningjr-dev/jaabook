@@ -1,12 +1,15 @@
 "use client";
 
 import { Suspense, useState, useMemo, useEffect } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BookCard } from "@/components/BookCard";
-import { ComingSoonCard, ComingSoonSection } from "@/components/ComingSoonSection";
-import { getAvailableBooks, getComingSoonBooks } from "@/lib/books";
+import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { DropdownMenu } from "@/components/ui/DropdownMenu";
+import { getAvailableBooks } from "@/lib/books";
 import type { Book } from "@/types/book";
 
 const FORMAT_OPTIONS = [
@@ -22,6 +25,7 @@ function BooksCatalogContent() {
 
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedFilter, setSelectedFilter] = useState<"all" | "physical" | "digital">("all");
+  const [sortBy, setSortBy] = useState<"featured" | "title-asc" | "title-desc">("featured");
   const [selectedCategory, setSelectedCategory] = useState<"all" | "business" | "gospel" | "children">(
     initialCategory === "business" || initialCategory === "gospel" || initialCategory === "children"
       ? initialCategory
@@ -42,22 +46,20 @@ function BooksCatalogContent() {
   }, [searchParams]);
 
   const [availableBooks] = useState<Book[]>(() => getAvailableBooks());
-  const [comingSoonBooks] = useState<Book[]>(() => getComingSoonBooks());
 
   const categoryOptions = useMemo(() => {
     const businessCount = availableBooks.filter((b) => b.category === "business").length;
     const gospelCount = availableBooks.filter((b) => b.category === "gospel").length;
+    const childrenCount = availableBooks.filter((b) => b.category === "children").length;
     return [
       { value: "all", label: `All Books (${availableBooks.length})` },
       { value: "business", label: `Business (${businessCount})` },
       { value: "gospel", label: `Gospel (${gospelCount})` },
-      { value: "children", label: `Children's Coming Soon (${comingSoonBooks.length})` },
+      { value: "children", label: `Children's (${childrenCount})` },
     ] as const;
-  }, [availableBooks, comingSoonBooks.length]);
+  }, [availableBooks]);
 
-  const filteredAvailableBooks = useMemo(() => {
-    if (selectedCategory === "children") return [];
-
+  const filteredBooks = useMemo(() => {
     let result = availableBooks;
 
     if (searchQuery.trim()) {
@@ -80,24 +82,21 @@ function BooksCatalogContent() {
       result = result.filter((book) => book.category === selectedCategory);
     }
 
-    return result;
-  }, [availableBooks, searchQuery, selectedFilter, selectedCategory]);
-
-  const filteredComingSoonBooks = useMemo(() => {
-    if (selectedCategory !== "all" && selectedCategory !== "children") return [];
-
-    let result = comingSoonBooks;
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase().trim();
-      result = result.filter(
-        (book) =>
-          book.title.toLowerCase().includes(query) ||
-          book.author.toLowerCase().includes(query) ||
-          book.description.toLowerCase().includes(query)
-      );
+    if (sortBy === "title-asc") {
+      result = [...result].sort((a, b) => a.title.localeCompare(b.title));
+    } else if (sortBy === "title-desc") {
+      result = [...result].sort((a, b) => b.title.localeCompare(a.title));
     }
+
     return result;
-  }, [comingSoonBooks, searchQuery, selectedCategory]);
+  }, [availableBooks, searchQuery, selectedFilter, selectedCategory, sortBy]);
+
+  const sortLabel =
+    sortBy === "title-asc"
+      ? "Sort: Title A–Z"
+      : sortBy === "title-desc"
+        ? "Sort: Title Z–A"
+        : "Sort: Featured";
 
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
@@ -113,16 +112,23 @@ function BooksCatalogContent() {
   return (
     <section className="section bg-cream" aria-labelledby="books-heading">
       <div className="container-custom">
-        <div className="mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-2">
-            Bookstore Catalogue
-          </p>
-          <h1 id="books-heading" className="font-heading text-3xl sm:text-4xl font-bold text-ink mb-2">
-            All Books
-          </h1>
-          <p className="text-muted max-w-2xl text-sm sm:text-base">
-            Browse {availableBooks.length} Business &amp; Gospel books, plus {comingSoonBooks.length} upcoming Children&apos;s titles.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-2">
+              Bookstore Catalogue
+            </p>
+            <h1 id="books-heading" className="font-heading text-3xl sm:text-4xl font-bold text-ink mb-2">
+              All Books
+            </h1>
+            <p className="text-muted max-w-2xl text-sm sm:text-base">
+              All {availableBooks.length} Business, Gospel, and Children&apos;s titles available in both Printed and PDF editions.
+            </p>
+          </div>
+          <MagneticButton className="shrink-0">
+            <Link href="/request" className="btn-primary text-xs sm:text-sm shrink-0">
+              Order by title of choice
+            </Link>
+          </MagneticButton>
         </div>
 
         <div className="mb-8 space-y-4">
@@ -148,29 +154,27 @@ function BooksCatalogContent() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title, author, or topic..."
-                className="w-full h-11 rounded-full border border-border bg-white pl-11 pr-4 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-forest"
+                className="w-full h-11 rounded-full border border-border bg-white pl-11 pr-4 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-forest transition-colors"
               />
             </div>
 
-            {selectedCategory !== "children" && (
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Format filter">
-                {FORMAT_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => setSelectedFilter(option.value)}
-                    className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                      selectedFilter === option.value
-                        ? "bg-forest text-cream"
-                        : "bg-white border border-border text-ink hover:border-ink"
-                    }`}
-                    aria-pressed={selectedFilter === option.value}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-            )}
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Format filter">
+              {FORMAT_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => setSelectedFilter(option.value)}
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
+                    selectedFilter === option.value
+                      ? "bg-forest text-cream shadow-sm"
+                      : "bg-white border border-border text-ink hover:border-ink"
+                  }`}
+                  aria-pressed={selectedFilter === option.value}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -180,9 +184,9 @@ function BooksCatalogContent() {
                   key={option.value}
                   type="button"
                   onClick={() => setSelectedCategory(option.value)}
-                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+                  className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
                     selectedCategory === option.value
-                      ? "bg-ink text-cream"
+                      ? "bg-ink text-cream shadow-sm"
                       : "bg-white border border-border text-ink hover:border-ink"
                   }`}
                   aria-pressed={selectedCategory === option.value}
@@ -192,68 +196,75 @@ function BooksCatalogContent() {
               ))}
             </div>
 
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="text-xs sm:text-sm font-medium text-ink underline underline-offset-4 hover:text-forest cursor-pointer"
-              >
-                Clear filters
-              </button>
-            )}
+            <div className="flex items-center gap-4">
+              <DropdownMenu
+                label={sortLabel}
+                align="right"
+                openOnHover={false}
+                triggerClassName="px-3.5 py-2 rounded-full bg-white border border-border text-xs sm:text-sm font-medium hover:border-ink"
+                items={[
+                  {
+                    label: "Featured order",
+                    active: sortBy === "featured",
+                    onClick: () => setSortBy("featured"),
+                  },
+                  {
+                    label: "Title (A–Z)",
+                    active: sortBy === "title-asc",
+                    onClick: () => setSortBy("title-asc"),
+                  },
+                  {
+                    label: "Title (Z–A)",
+                    active: sortBy === "title-desc",
+                    onClick: () => setSortBy("title-desc"),
+                  },
+                ]}
+              />
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={resetFilters}
+                  className="link-underline text-xs sm:text-sm font-medium text-ink hover:text-forest cursor-pointer"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         <p className="text-muted text-xs sm:text-sm font-medium mb-5 tabular-nums" aria-live="polite">
-          {selectedCategory === "children"
-            ? `Showing ${filteredComingSoonBooks.length} upcoming children's ${filteredComingSoonBooks.length === 1 ? "book" : "books"}`
-            : `Showing ${filteredAvailableBooks.length} ${filteredAvailableBooks.length === 1 ? "book" : "books"}`}
+          Showing {filteredBooks.length} {filteredBooks.length === 1 ? "book" : "books"}
         </p>
 
-        {selectedCategory === "children" ? (
-          filteredComingSoonBooks.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-              {filteredComingSoonBooks.map((book, index) => (
-                <ComingSoonCard key={book.id} book={book} index={index} />
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-14 px-6 rounded-2xl bg-white border border-border">
-              <p className="font-heading text-2xl font-bold text-ink mb-2">No upcoming books match</p>
-              <p className="text-muted mb-6 text-sm">
-                No upcoming children&apos;s books match &ldquo;{searchQuery}&rdquo;.
-              </p>
+        {filteredBooks.length > 0 ? (
+          <SpotlightGrid
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-7"
+            role="list"
+            ariaLabel="Books"
+          >
+            {filteredBooks.map((book, index) => (
+              <BookCard key={book.id} book={book} priority={index < 4} variantIndex={index} />
+            ))}
+          </SpotlightGrid>
+        ) : (
+          <div className="text-center py-14 px-6 rounded-2xl bg-white border border-border">
+            <p className="font-heading text-2xl font-bold text-ink mb-2">No books found</p>
+            <p className="text-muted mb-6 text-sm">
+              {searchQuery
+                ? `No catalog books match "${searchQuery}". You can request any title directly.`
+                : "No books available for the selected filters."}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
               <button type="button" onClick={resetFilters} className="btn-outline text-sm">
                 Reset filters
               </button>
+              <Link href="/request" className="btn-primary text-sm">
+                Order by title of choice
+              </Link>
             </div>
-          )
-        ) : (
-          <>
-            {filteredAvailableBooks.length > 0 ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-7" role="list" aria-label="Books">
-                {filteredAvailableBooks.map((book, index) => (
-                  <BookCard key={book.id} book={book} priority={index < 4} variantIndex={index} />
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-14 px-6 rounded-2xl bg-white border border-border">
-                <p className="font-heading text-2xl font-bold text-ink mb-2">No books found</p>
-                <p className="text-muted mb-6 text-sm">
-                  {searchQuery
-                    ? `No books match "${searchQuery}". Try another search or reset filters.`
-                    : "No books available for the selected filters."}
-                </p>
-                <button type="button" onClick={resetFilters} className="btn-outline text-sm">
-                  Reset filters
-                </button>
-              </div>
-            )}
-
-            {selectedCategory === "all" && filteredComingSoonBooks.length > 0 && (
-              <ComingSoonSection books={filteredComingSoonBooks} compact />
-            )}
-          </>
+          </div>
         )}
       </div>
     </section>

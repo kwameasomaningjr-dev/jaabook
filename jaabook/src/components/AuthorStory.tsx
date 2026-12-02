@@ -1,7 +1,9 @@
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
+
 export function AuthorStory() {
   return (
     <section className="section bg-white border-b border-border" aria-labelledby="author-story-heading">
-      <div className="container-custom">
+      <ScrollReveal className="container-custom">
         <div className="max-w-3xl mx-auto">
           <h2 id="author-story-heading" className="font-heading text-2xl sm:text-3xl font-bold text-ink mb-6 text-center">
             The Author&apos;s Story
@@ -21,7 +23,7 @@ export function AuthorStory() {
             </p>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

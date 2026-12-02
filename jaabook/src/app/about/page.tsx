@@ -2,6 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthorStory } from "@/components/AuthorStory";
 import { CTA } from "@/components/CTA";
+import { MagneticButton } from "@/components/motion/MagneticButton";
 import Link from "next/link";
 import { getAvailableBooks } from "@/lib/books";
 import { siteConfig } from "@/config/site";
@@ -27,9 +28,11 @@ export default function About() {
                 faith, and education.
               </p>
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/books" className="btn-primary text-sm px-6 py-3">
-                  Explore published books
-                </Link>
+                <MagneticButton>
+                  <Link href="/books" className="btn-primary text-sm px-6 py-3">
+                    Explore published books
+                  </Link>
+                </MagneticButton>
                 <a
                   href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20${siteConfig.name}%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20author.`}
                   target="_blank"

@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { SpotlightGrid } from "@/components/motion/SpotlightGrid";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { siteConfig } from "@/config/site";
 import { getFeaturedBooks } from "@/lib/books";
 
@@ -28,9 +31,11 @@ export function Hero() {
               PDF {siteConfig.currency}{siteConfig.pricing.digital}, printed copies {siteConfig.currency}{siteConfig.pricing.physical} — confirm payment &amp; delivery on WhatsApp.
             </p>
             <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-              <Link href="/books" className="btn-primary text-sm px-6 py-3">
-                Shop all books
-              </Link>
+              <MagneticButton>
+                <Link href="/books" className="btn-primary text-sm px-6 py-3">
+                  Shop all books
+                </Link>
+              </MagneticButton>
               <a href="#catalog" className="btn-outline text-sm px-6 py-3">
                 Browse categories
               </a>
@@ -38,55 +43,64 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-6 min-w-0">
-            <div className="grid grid-cols-3 items-end gap-2.5 sm:gap-5 max-w-sm sm:max-w-lg mx-auto">
+            <SpotlightGrid className="grid grid-cols-3 items-end gap-2.5 sm:gap-5 max-w-sm sm:max-w-lg mx-auto">
               {leftBook && (
-                <Link
-                  href={`/books/${leftBook.slug}`}
-                  className="group relative w-full h-36 sm:h-52 rounded-md overflow-hidden bg-white shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 mb-2"
-                >
-                  <Image
-                    src={leftBook.coverImage}
-                    alt={`Cover of ${leftBook.title}`}
-                    fill
-                    className="object-contain p-1"
-                    sizes="(max-width: 640px) 30vw, 144px"
-                    priority
-                  />
-                </Link>
+                <TiltCard maxTilt={6} scale={1.02} className="mb-2">
+                  <Link
+                    href={`/books/${leftBook.slug}`}
+                    data-spotlight-card
+                    className="spotlight-card group relative block w-full h-36 sm:h-52 rounded-lg overflow-hidden bg-white border border-border/70 shadow-lg hover:shadow-xl transition-shadow duration-200"
+                  >
+                    <Image
+                      src={leftBook.coverImage}
+                      alt={`Cover of ${leftBook.title}`}
+                      fill
+                      className="object-contain p-1.5 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 640px) 30vw, 144px"
+                      priority
+                    />
+                  </Link>
+                </TiltCard>
               )}
 
               {centerBook && (
-                <Link
-                  href={`/books/${centerBook.slug}`}
-                  className="group relative w-full h-44 sm:h-64 rounded-md overflow-hidden bg-white shadow-2xl hover:-translate-y-1.5 transition-all duration-200 z-10"
-                >
-                  <Image
-                    src={centerBook.coverImage}
-                    alt={`Cover of ${centerBook.title}`}
-                    fill
-                    className="object-contain p-1"
-                    sizes="(max-width: 640px) 34vw, 176px"
-                    priority
-                  />
-                </Link>
+                <TiltCard maxTilt={6} scale={1.025} className="z-10">
+                  <Link
+                    href={`/books/${centerBook.slug}`}
+                    data-spotlight-card
+                    className="spotlight-card group relative block w-full h-44 sm:h-64 rounded-lg overflow-hidden bg-white border border-border/70 shadow-2xl transition-shadow duration-200"
+                  >
+                    <Image
+                      src={centerBook.coverImage}
+                      alt={`Cover of ${centerBook.title}`}
+                      fill
+                      className="object-contain p-1.5 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 640px) 34vw, 176px"
+                      priority
+                    />
+                  </Link>
+                </TiltCard>
               )}
 
               {rightBook && (
-                <Link
-                  href={`/books/${rightBook.slug}`}
-                  className="group relative w-full h-36 sm:h-52 rounded-md overflow-hidden bg-white shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 mb-2"
-                >
-                  <Image
-                    src={rightBook.coverImage}
-                    alt={`Cover of ${rightBook.title}`}
-                    fill
-                    className="object-contain p-1"
-                    sizes="(max-width: 640px) 30vw, 144px"
-                    priority
-                  />
-                </Link>
+                <TiltCard maxTilt={6} scale={1.02} className="mb-2">
+                  <Link
+                    href={`/books/${rightBook.slug}`}
+                    data-spotlight-card
+                    className="spotlight-card group relative block w-full h-36 sm:h-52 rounded-lg overflow-hidden bg-white border border-border/70 shadow-lg hover:shadow-xl transition-shadow duration-200"
+                  >
+                    <Image
+                      src={rightBook.coverImage}
+                      alt={`Cover of ${rightBook.title}`}
+                      fill
+                      className="object-contain p-1.5 transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      sizes="(max-width: 640px) 30vw, 144px"
+                      priority
+                    />
+                  </Link>
+                </TiltCard>
               )}
-            </div>
+            </SpotlightGrid>
           </div>
         </div>
       </div>

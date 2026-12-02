@@ -14,11 +14,16 @@ export interface Book {
 export interface CartItem {
   book: Book;
   quantity: number;
-  selectedFormat?: "physical" | "digital"; // Only needed when format is "both"
+  selectedFormat?: "physical" | "digital";
 }
+
+export type PaymentMethod = "momo" | "bank" | "cod";
 
 export interface OrderFormData {
   name: string;
   phone: string;
   deliveryLocation: string;
+  paymentMethod: PaymentMethod;
+  paymentReference?: string;
+  referenceId?: string;
 }
