@@ -251,6 +251,42 @@
       "description": "Step-by-step habits that help children unlock creativity, confidence, and problem-solving skills.",
       "available": true,
       "category": "children"
+    },
+    {
+      "id": "shs-school-pedagogy-universal-basic-education",
+      "slug": "shs-school-pedagogy-universal-basic-education",
+      "title": "SHS School Pedagogy: Universal Basic Education",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/shs-school-pedagogy-universal-basic-education.jpg",
+      "description": "Practical teaching methods, curriculum insights, and foundational frameworks for Senior High School pedagogy and universal basic education.",
+      "available": true,
+      "category": "children"
+    },
+    {
+      "id": "identify-risk-management",
+      "slug": "identify-risk-management",
+      "title": "Identify Risk Management",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/identify-risk-management.jpg",
+      "description": "A structured guide to spotting operational, financial, and strategic risks early and building resilient decision frameworks.",
+      "available": true,
+      "category": "business"
+    },
+    {
+      "id": "rehab-prosperity",
+      "slug": "rehab-prosperity",
+      "title": "Rehab Prosperity",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Restoring personal and organizational momentum through disciplined recovery, renewed purpose, and sustainable growth.",
+      "available": true,
+      "category": "business"
     }
   ]
 }

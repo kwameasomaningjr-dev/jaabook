@@ -12,8 +12,22 @@ export function CTA() {
             <h2 id="cta-heading" className="font-heading text-2xl sm:text-3xl font-bold text-cream mb-2">
               Looking for a specific title?
             </h2>
-            <p className="text-cream/85 text-sm leading-relaxed">
-              Request or order any book by title of choice, generate your auto-invoice, and confirm MoMo ({siteConfig.payment.momoNumber}) or Fidelity Bank ({siteConfig.payment.bankAccountNumber}) payment directly with the Author on WhatsApp.
+            <p className="text-cream/85 text-sm leading-relaxed space-y-1.5">
+              <span className="block font-medium text-cream">
+                Best selling Author,
+                <br />
+                Request or order here @
+              </span>
+              <span className="block">
+                Kindly generate your auto-invoice, and confirm MoMo ({siteConfig.payment.momoNumber}) or
+                <br />
+                Bank name: {siteConfig.payment.bankName} Account Number: {siteConfig.payment.bankAccountNumber}
+                <br />
+                Account Holder Name: {siteConfig.payment.bankAccountName}
+              </span>
+              <span className="block">
+                Order your payment and wait for the Author confirmation via WhatsApp.
+              </span>
             </p>
           </div>
 
