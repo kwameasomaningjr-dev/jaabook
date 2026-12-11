@@ -43,7 +43,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/winning-business-strategy.jpg",
       "description": "Proven strategies and practical frameworks for building and sustaining business success.",
       "available": true,
       "category": "business"
@@ -199,7 +199,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/shs-pedagogy.jpg",
       "description": "Practical teaching methods and learning frameworks designed for Senior High School excellence.",
       "available": true,
       "category": "children"
@@ -211,7 +211,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/child-education.jpg",
       "description": "Foundational strategies for nurturing curiosity, discipline, and learning in children.",
       "available": true,
       "category": "children"
@@ -287,6 +287,78 @@
       "description": "Restoring personal and organizational momentum through disciplined recovery, renewed purpose, and sustainable growth.",
       "available": true,
       "category": "business"
+    },
+    {
+      "id": "understanding-shepherd-rod-and-staff",
+      "slug": "understanding-shepherd-rod-and-staff",
+      "title": "Understanding Shepherd Rod and Staff",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/understanding-shepherd-rod-and-staff.jpg",
+      "description": "Biblical insights on Psalm 23:4—how the Shepherd's rod disciplines and protects while the staff guides and rescues.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "praying-in-spirit-and-understanding",
+      "slug": "praying-in-spirit-and-understanding",
+      "title": "Praying in Spirit and Understanding",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/praying-in-spirit-and-understanding.jpg",
+      "description": "Exploring the various forms of prayer—spontaneous, meditative, confession, gratitude, and supplication.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "identity-inclusive-guide",
+      "slug": "identity-inclusive-guide",
+      "title": "Identity Inclusive Guide",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/identity-inclusive-guide.jpg",
+      "description": "A Scripture-grounded guide to identity, unity, and belonging across nations and communities.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "spirit-lordship",
+      "slug": "spirit-lordship",
+      "title": "Spirit Lordship",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/spirit-lordship.jpg",
+      "description": "A guided ethics and understanding of a set of rules, regulation, and order of spiritual influence.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-outstanding-marriage-course",
+      "slug": "the-outstanding-marriage-course",
+      "title": "The Outstanding Marriage Course",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/the-outstanding-marriage-course.jpg",
+      "description": "Biblical principles for spiritual closeness, covenant unity, daily faith, and patience in marriage.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "what-is-faith-in-jesus",
+      "slug": "what-is-faith-in-jesus",
+      "title": "What Is Faith in Jesus?",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/what-is-faith-in-jesus.jpg",
+      "description": "A clear, practical exploration of genuine faith in Jesus Christ and how it transforms everyday living.",
+      "available": true,
+      "category": "gospel"
     }
   ]
 }
