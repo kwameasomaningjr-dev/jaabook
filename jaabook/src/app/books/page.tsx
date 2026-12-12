@@ -12,6 +12,8 @@ import { DropdownMenu } from "@/components/ui/DropdownMenu";
 import { getAvailableBooks } from "@/lib/books";
 import type { Book } from "@/types/book";
 
+const BOOKS_PER_PAGE = 12;
+
 const FORMAT_OPTIONS = [
   { value: "all", label: "All Formats" },
   { value: "physical", label: "Printed" },
@@ -26,6 +28,7 @@ function BooksCatalogContent() {
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [selectedFilter, setSelectedFilter] = useState<"all" | "physical" | "digital">("all");
   const [sortBy, setSortBy] = useState<"featured" | "title-asc" | "title-desc">("featured");
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState<"all" | "business" | "gospel" | "children">(
     initialCategory === "business" || initialCategory === "gospel" || initialCategory === "children"
       ? initialCategory
@@ -98,6 +101,21 @@ function BooksCatalogContent() {
         ? "Sort: Title Z–A"
         : "Sort: Featured";
 
+  const totalPages = Math.max(1, Math.ceil(filteredBooks.length / BOOKS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * BOOKS_PER_PAGE;
+  const paginatedBooks = useMemo(
+    () => filteredBooks.slice(startIndex, startIndex + BOOKS_PER_PAGE),
+    [filteredBooks, startIndex]
+  );
+
+  const goToPage = (page: number) => {
+    const next = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(next);
+    const heading = document.getElementById("books-heading");
+    heading?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
     selectedFilter !== "all" ||
@@ -107,6 +125,8 @@ function BooksCatalogContent() {
     setSearchQuery("");
     setSelectedFilter("all");
     setSelectedCategory("all");
+    setSortBy("featured");
+    setCurrentPage(1);
   };
 
   return (
@@ -152,7 +172,10 @@ function BooksCatalogContent() {
                 id="book-search"
                 type="search"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder="Search title, author, or topic..."
                 className="w-full h-11 rounded-full border border-border bg-white pl-11 pr-4 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-forest transition-colors"
               />
@@ -163,7 +186,10 @@ function BooksCatalogContent() {
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => setSelectedFilter(option.value)}
+                  onClick={() => {
+                    setSelectedFilter(option.value);
+                    setCurrentPage(1);
+                  }}
                   className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
                     selectedFilter === option.value
                       ? "bg-forest text-cream shadow-sm"
@@ -183,7 +209,10 @@ function BooksCatalogContent() {
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => setSelectedCategory(option.value)}
+                  onClick={() => {
+                    setSelectedCategory(option.value);
+                    setCurrentPage(1);
+                  }}
                   className={`min-h-[40px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
                     selectedCategory === option.value
                       ? "bg-ink text-cream shadow-sm"
@@ -206,17 +235,26 @@ function BooksCatalogContent() {
                   {
                     label: "Featured order",
                     active: sortBy === "featured",
-                    onClick: () => setSortBy("featured"),
+                    onClick: () => {
+                      setSortBy("featured");
+                      setCurrentPage(1);
+                    },
                   },
                   {
                     label: "Title (A–Z)",
                     active: sortBy === "title-asc",
-                    onClick: () => setSortBy("title-asc"),
+                    onClick: () => {
+                      setSortBy("title-asc");
+                      setCurrentPage(1);
+                    },
                   },
                   {
                     label: "Title (Z–A)",
                     active: sortBy === "title-desc",
-                    onClick: () => setSortBy("title-desc"),
+                    onClick: () => {
+                      setSortBy("title-desc");
+                      setCurrentPage(1);
+                    },
                   },
                 ]}
               />
@@ -235,19 +273,64 @@ function BooksCatalogContent() {
         </div>
 
         <p className="text-muted text-xs sm:text-sm font-medium mb-5 tabular-nums" aria-live="polite">
-          Showing {filteredBooks.length} {filteredBooks.length === 1 ? "book" : "books"}
+          {filteredBooks.length === 0
+            ? "Showing 0 books"
+            : `Showing ${startIndex + 1}–${Math.min(startIndex + BOOKS_PER_PAGE, filteredBooks.length)} of ${filteredBooks.length} ${filteredBooks.length === 1 ? "book" : "books"} (Page ${safePage} of ${totalPages})`}
         </p>
 
         {filteredBooks.length > 0 ? (
-          <SpotlightGrid
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-7"
-            role="list"
-            ariaLabel="Books"
-          >
-            {filteredBooks.map((book, index) => (
-              <BookCard key={book.id} book={book} priority={index < 4} variantIndex={index} />
-            ))}
-          </SpotlightGrid>
+          <>
+            <SpotlightGrid
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-7"
+              role="list"
+              ariaLabel="Books"
+            >
+              {paginatedBooks.map((book, index) => (
+                <BookCard key={book.id} book={book} priority={index < 4} variantIndex={startIndex + index} />
+              ))}
+            </SpotlightGrid>
+
+            {totalPages > 1 && (
+              <nav
+                className="mt-10 flex flex-wrap items-center justify-center gap-2"
+                aria-label="Books pagination"
+              >
+                <button
+                  type="button"
+                  onClick={() => goToPage(safePage - 1)}
+                  disabled={safePage === 1}
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-border bg-white text-ink hover:border-ink disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  ← Prev
+                </button>
+
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => goToPage(pageNum)}
+                    aria-current={pageNum === safePage ? "page" : undefined}
+                    className={`min-w-[40px] min-h-[40px] px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium tabular-nums transition-all cursor-pointer ${
+                      pageNum === safePage
+                        ? "bg-ink text-cream shadow-sm"
+                        : "bg-white border border-border text-ink hover:border-ink"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={() => goToPage(safePage + 1)}
+                  disabled={safePage === totalPages}
+                  className="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-border bg-white text-ink hover:border-ink disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+                >
+                  Next →
+                </button>
+              </nav>
+            )}
+          </>
         ) : (
           <div className="text-center py-14 px-6 rounded-2xl bg-white border border-border">
             <p className="font-heading text-2xl font-bold text-ink mb-2">No books found</p>
