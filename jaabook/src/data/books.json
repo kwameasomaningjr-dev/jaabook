@@ -223,7 +223,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/education.jpg",
       "description": "Core principles of purposeful education for young minds and lifelong growth.",
       "available": true,
       "category": "children"
@@ -235,7 +235,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/a-conscience-companion.jpg",
       "description": "Guiding young readers to build strong moral judgment, empathy, and everyday integrity.",
       "available": true,
       "category": "children"
@@ -247,7 +247,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/the-genius-step.jpg",
       "description": "Step-by-step habits that help children unlock creativity, confidence, and problem-solving skills.",
       "available": true,
       "category": "children"
@@ -367,7 +367,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/develop-financial-literacy.jpg",
       "description": "Practical principles for managing money, building wealth, and achieving financial clarity.",
       "available": true,
       "category": "business"
@@ -379,7 +379,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/good-governance.jpg",
       "description": "Foundational frameworks for accountable leadership, institutional integrity, and public trust.",
       "available": true,
       "category": "business"
@@ -391,7 +391,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/a-youthful-life.jpg",
       "description": "Guiding young people toward purpose, discipline, and vibrant, meaningful living.",
       "available": true,
       "category": "children"
@@ -403,7 +403,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/5g-irresistible-dimensional-shifts.jpg",
       "description": "Navigating next-generation transformation, innovation, and strategic growth.",
       "available": true,
       "category": "business"
@@ -415,7 +415,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/retreat.jpg",
       "description": "Stepping away for spiritual renewal, quiet reflection, and fresh direction.",
       "available": true,
       "category": "gospel"
@@ -427,7 +427,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/goal-setting.jpg",
       "description": "A structured approach to defining clear objectives and executing them consistently.",
       "available": true,
       "category": "business"
@@ -439,7 +439,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/the-appointed-race.jpg",
       "description": "Running your God-ordained course with endurance, focus, and faith.",
       "available": true,
       "category": "gospel"
