@@ -1199,6 +1199,30 @@
       "description": "Living daily in the overcoming power of Christ's resurrection.",
       "available": true,
       "category": "gospel"
+    },
+    {
+      "id": "policy-implementation-strategy",
+      "slug": "policy-implementation-strategy",
+      "title": "Policy Implementation Strategy",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/policy-implementation-strategy.jpg",
+      "description": "A structured framework covering problem identification, policy analysis, strategy development, enactment, and data governance.",
+      "available": true,
+      "category": "business"
+    },
+    {
+      "id": "the-eternal-life-gift",
+      "slug": "the-eternal-life-gift",
+      "title": "The Eternal Life-Gift",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/the-eternal-life-gift.jpg",
+      "description": "Grounded in Romans 6:23, exploring the gift of eternal life in Christ Jesus our Lord.",
+      "available": true,
+      "category": "gospel"
     }
   ]
 }
