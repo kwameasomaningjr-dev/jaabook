@@ -535,7 +535,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/how-to-enlarge-capacity.jpg",
       "description": "Expanding your mindset, skills, and leadership capacity for greater responsibility.",
       "available": true,
       "category": "business"
@@ -547,7 +547,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/the-realms-of-glory.jpg",
       "description": "Experiencing deeper dimensions of God's presence and glory.",
       "available": true,
       "category": "gospel"
@@ -931,7 +931,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/understanding-acts-of-the-apostles.jpg",
       "description": "Insights into the early church's faith, boldness, and mission.",
       "available": true,
       "category": "gospel"
@@ -1111,7 +1111,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/understanding-the-name-jesus-christ.jpg",
       "description": "Discovering the power, authority, and significance of the name of Jesus.",
       "available": true,
       "category": "gospel"
@@ -1183,7 +1183,7 @@
       "author": "Jeremiah A.A",
       "price": 100,
       "format": "both",
-      "coverImage": "",
+      "coverImage": "/images/books/a-rooted-and-grounded-love.jpg",
       "description": "Growing deep in Christ's love as the foundation for life and ministry.",
       "available": true,
       "category": "gospel"
@@ -1223,6 +1223,18 @@
       "description": "Grounded in Romans 6:23, exploring the gift of eternal life in Christ Jesus our Lord.",
       "available": true,
       "category": "gospel"
+    },
+    {
+      "id": "the-model-of-emotional-intelligence",
+      "slug": "the-model-of-emotional-intelligence",
+      "title": "The Model of Emotional-Intelligence",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "/images/books/the-model-of-emotional-intelligence.jpg",
+      "description": "A practical framework for empathy, motivation, self-awareness, self-regulation, and social skills.",
+      "available": true,
+      "category": "business"
     }
   ]
 }
