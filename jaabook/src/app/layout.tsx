@@ -5,6 +5,7 @@ import "@/app/globals.css";
 import { CartProvider } from "@/components/CartContext";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { BackToTop } from "@/components/motion/BackToTop";
+import { ScrollToTopOnRoute } from "@/components/motion/ScrollToTopOnRoute";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair" });
@@ -93,6 +94,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-cream text-ink font-sans antialiased">
         <CartProvider>
+          <ScrollToTopOnRoute />
           {children}
           <CustomCursor />
           <BackToTop />
