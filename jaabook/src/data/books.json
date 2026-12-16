@@ -1223,6 +1223,126 @@
       "description": "A practical framework for empathy, motivation, self-awareness, self-regulation, and social skills.",
       "available": true,
       "category": "business"
+    },
+    {
+      "id": "the-art-of-favour",
+      "slug": "the-art-of-favour",
+      "title": "The Art of Favour",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Understanding divine favour, stewardship, and walking in God-given grace.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-art-of-vindication",
+      "slug": "the-art-of-vindication",
+      "title": "The Art of Vindication",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Trusting God as your defender and walking in integrity through every season.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "understanding-the-accuser",
+      "slug": "understanding-the-accuser",
+      "title": "Understanding the Accuser",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Recognizing spiritual accusation and standing firm in the truth of Christ.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-art-of-a-guided-tongue",
+      "slug": "the-art-of-a-guided-tongue",
+      "title": "The Art of A Guided Tongue",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Disciplining speech with wisdom, grace, and life-giving words.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-art-of-a-guided-steps",
+      "slug": "the-art-of-a-guided-steps",
+      "title": "The Art of A Guided Steps",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Following divine direction and making purposeful, ordered decisions.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-art-of-talent-development",
+      "slug": "the-art-of-talent-development",
+      "title": "The Art of Talent Development",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Discovering, refining, and multiplying personal gifts and team potential.",
+      "available": true,
+      "category": "business"
+    },
+    {
+      "id": "the-unbridled-development",
+      "slug": "the-unbridled-development",
+      "title": "The Unbridled Development",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Unlocking unstoppable personal, organizational, and community growth.",
+      "available": true,
+      "category": "business"
+    },
+    {
+      "id": "12-law-of-money",
+      "slug": "12-law-of-money",
+      "title": "12 Law of Money",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Twelve foundational principles for earning, managing, and multiplying wealth.",
+      "available": true,
+      "category": "business"
+    },
+    {
+      "id": "the-art-of-revival",
+      "slug": "the-art-of-revival",
+      "title": "The Art of Revival",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Igniting spiritual renewal, prayer, and sustained awakening.",
+      "available": true,
+      "category": "gospel"
+    },
+    {
+      "id": "the-art-of-discretion-and-discernment",
+      "slug": "the-art-of-discretion-and-discernment",
+      "title": "The Art of Discretion and Discernment",
+      "author": "Jeremiah A.A",
+      "price": 100,
+      "format": "both",
+      "coverImage": "",
+      "description": "Cultivating sound judgment, spiritual sensitivity, and wise decision-making.",
+      "available": true,
+      "category": "gospel"
     }
   ]
 }
