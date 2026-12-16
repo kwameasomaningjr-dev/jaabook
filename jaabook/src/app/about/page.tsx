@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AuthorStory } from "@/components/AuthorStory";
@@ -17,6 +18,16 @@ export default function About() {
         <section className="section bg-cream border-b border-border" aria-labelledby="about-hero-heading">
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center">
+              <div className="relative w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6 rounded-full overflow-hidden border-2 border-border shadow-lg bg-white">
+                <Image
+                  src="/images/author.jpg"
+                  alt="Jeremiah A.A., Author"
+                  fill
+                  className="object-cover object-top"
+                  sizes="160px"
+                  priority
+                />
+              </div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-3">
                 Meet the Author
               </p>

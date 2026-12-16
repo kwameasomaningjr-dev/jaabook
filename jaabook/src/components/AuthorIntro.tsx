@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
@@ -8,6 +9,15 @@ export function AuthorIntro() {
     <section className="py-10 sm:py-12 border-t border-border bg-cream-light" aria-labelledby="author-heading">
       <ScrollReveal className="container-custom">
         <div className="max-w-3xl mx-auto text-center">
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-5 rounded-full overflow-hidden border-2 border-border shadow-md bg-white">
+            <Image
+              src="/images/author.jpg"
+              alt="Jeremiah A.A., Author"
+              fill
+              className="object-cover object-top"
+              sizes="128px"
+            />
+          </div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-text mb-2">
             About the Author
           </p>
