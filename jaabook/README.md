@@ -1,6 +1,6 @@
 # JAABOOK
 
-A simple static online bookstore for author **Jeremiah A.A. Kwame Asomaning Jr.**, selling his own published books (physical + digital). No backend, no database, no customer login, no admin panel, no online payments — orders go via WhatsApp. Mobile-first for Ghana customers.
+A simple static online bookstore for author **Jeremiah A.A.**, selling his own published books (physical + digital). No backend, no database, no customer login, no admin panel, no online payments — orders go via WhatsApp. Mobile-first for Ghana customers.
 
 ## Stack
 
